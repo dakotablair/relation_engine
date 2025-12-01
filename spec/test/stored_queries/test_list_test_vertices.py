@@ -43,9 +43,7 @@ class TestListTestVertices(unittest.TestCase):
         )
         resp = requests.post(
             _QUERY_URL,
-            headers={
-                "Authorization": "valid_token"
-            },  # gives access to workspaces [1,2,3]
+            headers={"Authorization": "valid_token"},  # gives access to workspaces [1,2,3]
         ).json()
         self.assertEqual(resp["count"], 2)
         # 'c' is inaccessible

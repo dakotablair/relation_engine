@@ -103,30 +103,18 @@ class TestWs(unittest.TestCase):
         # Check the copy results
         self.assertEqual(res["copies"]["count"], 1)
         self.assertEqual(len(res["copies"]["data"]), 1)
-        self.assertEqual(
-            res["copies"]["data"][0]["data"]["_id"], "ws_object_version/1:2:1"
-        )
+        self.assertEqual(res["copies"]["data"][0]["data"]["_id"], "ws_object_version/1:2:1")
         self.assertEqual(res["copies"]["data"][0]["hops"], 1)
-        self.assertEqual(
-            res["copies"]["data"][0]["type"]["_id"], "ws_type_version/Module.Type1-1.0"
-        )
+        self.assertEqual(res["copies"]["data"][0]["type"]["_id"], "ws_type_version/Module.Type1-1.0")
         # Check the provenance results
         self.assertEqual(res["prov"]["count"], 1)
         self.assertEqual(len(res["prov"]["data"]), 1)
-        self.assertEqual(
-            res["prov"]["data"][0]["data"]["_id"], "ws_object_version/1:3:1"
-        )
+        self.assertEqual(res["prov"]["data"][0]["data"]["_id"], "ws_object_version/1:3:1")
         self.assertEqual(res["prov"]["data"][0]["hops"], 1)
-        self.assertEqual(
-            res["prov"]["data"][0]["type"]["_id"], "ws_type_version/Module.Type1-1.0"
-        )
+        self.assertEqual(res["prov"]["data"][0]["type"]["_id"], "ws_type_version/Module.Type1-1.0")
         # Check the ref results
         self.assertEqual(res["refs"]["count"], 1)
         self.assertEqual(len(res["refs"]["data"]), 1)
-        self.assertEqual(
-            res["refs"]["data"][0]["data"]["_id"], "ws_object_version/1:4:1"
-        )
+        self.assertEqual(res["refs"]["data"][0]["data"]["_id"], "ws_object_version/1:4:1")
         self.assertEqual(res["refs"]["data"][0]["hops"], 1)
-        self.assertEqual(
-            res["refs"]["data"][0]["type"]["_id"], "ws_type_version/Module.Type1-1.0"
-        )
+        self.assertEqual(res["refs"]["data"][0]["type"]["_id"], "ws_type_version/Module.Type1-1.0")

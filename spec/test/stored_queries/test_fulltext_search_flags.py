@@ -169,9 +169,7 @@ def test_missing_species_or_below_flag_covid(coll, re_client):
     """
     Test queries against documents that don't have the species_or_below flag at all.
     """
-    coll.import_bulk(
-        [COVID_NO_RANK_STRAIN, COVID_GENUS, COVID_SPECIES, COVID_STRAIN, COV_SPECIES]
-    )
+    coll.import_bulk([COVID_NO_RANK_STRAIN, COVID_GENUS, COVID_SPECIES, COVID_STRAIN, COV_SPECIES])
 
     expected = _add_id(coll.name, [COVID_NO_RANK_STRAIN, COVID_SPECIES, COVID_STRAIN])
 
@@ -182,13 +180,9 @@ def test_missing_species_or_below_flag_cov(coll, re_client):
     """
     Test queries against documents that don't have the species_or_below flag at all.
     """
-    coll.import_bulk(
-        [COVID_NO_RANK_STRAIN, COVID_GENUS, COVID_SPECIES, COVID_STRAIN, COV_SPECIES]
-    )
+    coll.import_bulk([COVID_NO_RANK_STRAIN, COVID_GENUS, COVID_SPECIES, COVID_STRAIN, COV_SPECIES])
 
-    expected = _add_id(
-        coll.name, [COV_SPECIES, COVID_NO_RANK_STRAIN, COVID_SPECIES, COVID_STRAIN]
-    )
+    expected = _add_id(coll.name, [COV_SPECIES, COVID_NO_RANK_STRAIN, COVID_SPECIES, COVID_STRAIN])
 
     _check_queries(re_client, coll.name, expected, "Cov")
 

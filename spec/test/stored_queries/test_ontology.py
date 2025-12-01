@@ -305,9 +305,7 @@ class TestOntology(unittest.TestCase):
 # -- Test helpers
 
 
-def _run_search_sciname(
-    self, ranks, include_strains, expected_count, expected_sci_names
-):
+def _run_search_sciname(self, ranks, include_strains, expected_count, expected_sci_names):
     """
     Helper to run the taxonomy_search_sci_name query and make some standard
     assertions on the response.

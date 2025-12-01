@@ -92,9 +92,7 @@ class DJORNL_Parser(object):
 
         if not hasattr(self, "_dataset_schema_dir"):
             dir_path = os.path.dirname(os.path.realpath(__file__))
-            self._dataset_schema_dir = os.path.join(
-                dir_path, "../", "../", "spec", "datasets", "djornl"
-            )
+            self._dataset_schema_dir = os.path.join(dir_path, "../", "../", "spec", "datasets", "djornl")
 
         return self._dataset_schema_dir
 
@@ -123,9 +121,7 @@ class DJORNL_Parser(object):
             validated_manifest = run_validator(schema_file=schema_file, data=manifest)
         except Exception as err:
             print(err)
-            raise RuntimeError(
-                "The manifest file failed validation. Please recheck the file and try again."
-            )
+            raise RuntimeError("The manifest file failed validation. Please recheck the file and try again.")
 
         return validated_manifest
 
@@ -133,9 +129,7 @@ class DJORNL_Parser(object):
         """Given a dict containing file information, instantiate the correct type of parser"""
 
         delimiter = "\t"
-        if file.get("file_format", "").lower() == "csv" or file[
-            "path"
-        ].lower().endswith(".csv"):
+        if file.get("file_format", "").lower() == "csv" or file["path"].lower().endswith(".csv"):
             delimiter = ","
         return csv.reader(fd, delimiter=delimiter)
 
@@ -293,8 +287,7 @@ class DJORNL_Parser(object):
             for err_type in ["missing", "invalid", "duplicate"]:
                 if err_type in header_errors:
                     add_error(
-                        f"{file['path']}: {err_str[err_type]} headers: "
-                        + ", ".join(sorted(header_errors[err_type]))
+                        f"{file['path']}: {err_str[err_type]} headers: " + ", ".join(sorted(header_errors[err_type]))
                     )
             return
 
@@ -321,9 +314,7 @@ class DJORNL_Parser(object):
                 datum = self.remap_object(row_object, remap_fn)
             except Exception as err:
                 err_type = type(err)
-                add_error(
-                    f"{file['path']} line {line_no}: error remapping data: {err_type} {err}"
-                )
+                add_error(f"{file['path']} line {line_no}: error remapping data: {err_type} {err}")
                 continue
 
             # and store it
@@ -374,12 +365,7 @@ class DJORNL_Parser(object):
             return f"duplicate data for edge {edge_key}"
 
         # create a unique key for the DB for this record
-        datum["_key"] = "__".join(
-            [
-                str(datum[_])
-                for _ in ["node1", "node2", "edge_type", "directed", "score"]
-            ]
-        )
+        datum["_key"] = "__".join([str(datum[_]) for _ in ["node1", "node2", "edge_type", "directed", "score"]])
 
         # keep track of the nodes mentioned in this edge set
         for node_n in ["1", "2"]:
@@ -457,11 +443,7 @@ class DJORNL_Parser(object):
         merge = {**existing_node, **new_node}
 
         # find the shared keys -- keys in both existing and new nodes where the values differ
-        shared_keys = [
-            i
-            for i in new_node
-            if i in existing_node and new_node[i] != existing_node[i]
-        ]
+        shared_keys = [i for i in new_node if i in existing_node and new_node[i] != existing_node[i]]
 
         # if there were no shared keys, return the merged list
         if not shared_keys:
@@ -491,9 +473,7 @@ class DJORNL_Parser(object):
 
             elif value_type == dict:
                 # recursively check dict data using _try_node_merge
-                (k_merged, k_errs) = self._try_node_merge(
-                    existing_node[k], new_node[k], path + [k]
-                )
+                (k_merged, k_errs) = self._try_node_merge(existing_node[k], new_node[k], path + [k])
                 if k_errs:
                     err_list = err_list + k_errs
                     continue
@@ -536,14 +516,10 @@ class DJORNL_Parser(object):
 
         err_list = []
 
-        schema_file = os.path.join(
-            self._get_dataset_schema_dir(), "{file_format}_node.yaml"
-        )
+        schema_file = os.path.join(self._get_dataset_schema_dir(), "{file_format}_node.yaml")
 
         def _get_node_validator(file_format):
-            return get_schema_validator(
-                schema_file=schema_file.format(file_format=file_format)
-            )
+            return get_schema_validator(schema_file=schema_file.format(file_format=file_format))
 
         def go_terms(row):
             if "go_terms" in row and len(row["go_terms"]):
@@ -623,15 +599,11 @@ class DJORNL_Parser(object):
         # these functions remap the values in the columns of the input file to
         # appropriate values to go into Arango
         # the 'cluster_id' remap function is assigned below on a per-file basis
-        remap_functions = {
-            "node_ids": lambda row: [n.strip() for n in row["node_ids"].split(",")]
-        }
+        remap_functions = {"node_ids": lambda row: [n.strip() for n in row["node_ids"].split(",")]}
 
         for file in self.config("cluster_files"):
             prefix = file["cluster_prefix"]
-            remap_functions["cluster_id"] = (
-                lambda row: prefix + ":" + row["cluster_id"].replace("Cluster", "")
-            )
+            remap_functions["cluster_id"] = lambda row: prefix + ":" + row["cluster_id"].replace("Cluster", "")
 
             self.process_file(
                 file=file,
@@ -768,22 +740,14 @@ def format_summary(summary, output):
     node_type_names = dict(__NO_TYPE__="No type")
     node_types = "\n".join(
         [
-            (
-                f"{count:{value_width}} {node_type_names.get(ntype, ntype)}".format(
-                    value_width
-                )
-            )
+            (f"{count:{value_width}} {node_type_names.get(ntype, ntype)}".format(value_width))
             for ntype, count in summary["node_type_count"].items()
         ]
     )
     edge_type_names = dict()
     edge_types = "\n".join(
         [
-            (
-                f"{count:{value_width}} {edge_type_names.get(etype, etype)}".format(
-                    value_width
-                )
-            )
+            (f"{count:{value_width}} {edge_type_names.get(etype, etype)}".format(value_width))
             for etype, count in summary["edge_type_count"].items()
         ]
     )

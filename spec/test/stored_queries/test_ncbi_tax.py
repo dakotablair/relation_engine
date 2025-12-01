@@ -197,9 +197,7 @@ class TestNcbiTax(unittest.TestCase):
         resp = requests.post(
             _CONF["re_api_url"] + "/api/v1/query_results",
             params={"stored_query": "ncbi_taxon_get_lineage"},
-            data=json.dumps(
-                {"ts": _NOW, "id": "7", "select": ["rank", "scientific_name"]}
-            ),
+            data=json.dumps({"ts": _NOW, "id": "7", "select": ["rank", "scientific_name"]}),
         ).json()
         self.assertEqual(resp["count"], 2)
         ranks = [r["rank"] for r in resp["results"]]
@@ -243,9 +241,7 @@ class TestNcbiTax(unittest.TestCase):
         resp = requests.post(
             _CONF["re_api_url"] + "/api/v1/query_results",
             params={"stored_query": "ncbi_taxon_get_siblings"},
-            data=json.dumps(
-                {"ts": _NOW, "id": "5", "select": ["rank", "scientific_name"]}
-            ),
+            data=json.dumps({"ts": _NOW, "id": "5", "select": ["rank", "scientific_name"]}),
         ).json()
         result = resp["results"][0]
         self.assertEqual(result["total_count"], 2)
@@ -316,34 +312,26 @@ class TestNcbiTax(unittest.TestCase):
             data=json.dumps({"ts": _NOW}),
         )
         self.assertEqual(resp.status_code, 400)
-        self.assertEqual(
-            resp.json()["error"]["message"], "'search_text' is a required property"
-        )
+        self.assertEqual(resp.json()["error"]["message"], "'search_text' is a required property")
 
     def test_search_sciname_more_complicated(self):
         """Test a query to search sciname with some more keyword options."""
         resp = requests.post(
             _CONF["re_api_url"] + "/api/v1/query_results",
             params={"stored_query": "ncbi_taxon_search_sci_name"},
-            data=json.dumps(
-                {"ts": _NOW, "search_text": "prefix:gamma,|prefix:alpha,|prefix:delta"}
-            ),
+            data=json.dumps({"ts": _NOW, "search_text": "prefix:gamma,|prefix:alpha,|prefix:delta"}),
         ).json()
         result = resp["results"][0]
         self.assertEqual(result["total_count"], 3)
         names = {r["scientific_name"] for r in result["results"]}
-        self.assertEqual(
-            names, {"Gammaproteobacteria", "Alphaproteobacteria", "Deltaproteobacteria"}
-        )
+        self.assertEqual(names, {"Gammaproteobacteria", "Alphaproteobacteria", "Deltaproteobacteria"})
 
     def test_search_sciname_offset_max(self):
         """Test a query to search sciname with an invalid offset (greater than max)."""
         resp = requests.post(
             _CONF["re_api_url"] + "/api/v1/query_results",
             params={"stored_query": "ncbi_taxon_search_sci_name"},
-            data=json.dumps(
-                {"ts": _NOW, "search_text": "prefix:bact", "offset": 100001}
-            ),
+            data=json.dumps({"ts": _NOW, "search_text": "prefix:bact", "offset": 100001}),
         )
         self.assertEqual(resp.status_code, 400)
         self.assertEqual(
@@ -359,9 +347,7 @@ class TestNcbiTax(unittest.TestCase):
             data=json.dumps({"ts": _NOW, "search_text": "prefix:bact", "limit": 1001}),
         )
         self.assertEqual(resp.status_code, 400)
-        self.assertEqual(
-            resp.json()["error"]["message"], "1001 is greater than the maximum of 1000"
-        )
+        self.assertEqual(resp.json()["error"]["message"], "1001 is greater than the maximum of 1000")
 
     def test_search_sciname_limit_ranks_implicit_defaults(self):
         """Test queries where the results are limited by the rank or strain flag."""
@@ -550,9 +536,7 @@ class TestNcbiTax(unittest.TestCase):
 # -- Test helpers
 
 
-def _run_search_sciname(
-    self, ranks, include_strains, expected_count, expected_sci_names
-):
+def _run_search_sciname(self, ranks, include_strains, expected_count, expected_sci_names):
     """
     Helper to run the ncbi_taxon_search_sci_name query and make some standard
     assertions on the response.

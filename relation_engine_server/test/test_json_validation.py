@@ -90,11 +90,7 @@ fruits_explicit = {
     "uniqueItems": True,
 }
 
-fruits_array_ref = {
-    "$ref": "file://"
-    + os_path.join(json_validation_dir, "fruits_array.yaml")
-    + "#/definitions/fruits"
-}
+fruits_array_ref = {"$ref": "file://" + os_path.join(json_validation_dir, "fruits_array.yaml") + "#/definitions/fruits"}
 
 fruit_ref = {
     "type": "array",
@@ -204,9 +200,7 @@ class TestJsonValidation(unittest.TestCase):
                 with self.subTest(test_name=test_name.__name__):
                     test_name(schema_arg, schema_file_arg)
 
-    def execute_tests(
-        self, schema_arg, schema_file_arg, tests, file_types=[None, "json", "yaml"]
-    ):
+    def execute_tests(self, schema_arg, schema_file_arg, tests, file_types=[None, "json", "yaml"]):
 
         for t in tests:
             for file_ext in file_types:
@@ -407,12 +401,8 @@ class TestJsonValidation(unittest.TestCase):
 
         for t in tests:
             with self.subTest(desc=t["name"]):
-                test_schema["properties"]["params"]["properties"]["fruits"] = t[
-                    "fruits"
-                ]
-                output = run_validator(
-                    schema=test_schema, data={"params": {"name": "name"}}
-                )
+                test_schema["properties"]["params"]["properties"]["fruits"] = t["fruits"]
+                output = run_validator(schema=test_schema, data={"params": {"name": "name"}})
                 self.assertEqual(output, t["output"])
 
         # restore the original value
@@ -429,9 +419,7 @@ class TestJsonValidation(unittest.TestCase):
 
             for file_ext in ["json", "yaml"]:
                 with self.subTest(file_ext=file_ext):
-                    file_path = os_path.join(
-                        *(test_data_dirs + ["schema_refs"] + path), "edge." + file_ext
-                    )
+                    file_path = os_path.join(*(test_data_dirs + ["schema_refs"] + path), "edge." + file_ext)
 
                     # fails due to invalid data
                     with self.assertRaisesRegex(ValidationError, err_msg):
@@ -451,15 +439,11 @@ class TestJsonValidation(unittest.TestCase):
 
                     # validate using the schema instead of the schema_file
                     with open(file_path) as fd:
-                        contents = (
-                            yaml.safe_load(fd) if file_ext == "yaml" else json.load(fd)
-                        )
+                        contents = yaml.safe_load(fd) if file_ext == "yaml" else json.load(fd)
 
                     # if there is no $id in the schema, the ref resolver won't know
                     # where the schema file is located and will not resolve relative references
-                    with self.assertRaisesRegex(
-                        RefResolutionError, "No such file or directory"
-                    ):
+                    with self.assertRaisesRegex(RefResolutionError, "No such file or directory"):
                         run_validator(schema=contents, data=valid_edge_data)
 
                     # inject an $id with the current file path

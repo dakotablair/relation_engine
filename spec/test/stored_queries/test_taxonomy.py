@@ -414,9 +414,7 @@ class TestTaxonomy(unittest.TestCase):
             data=json.dumps({"ts": _NOW, "@taxon_coll": "ncbi_taxon"}),
         )
         self.assertEqual(resp.status_code, 400)
-        self.assertEqual(
-            resp.json()["error"]["message"], "'search_text' is a required property"
-        )
+        self.assertEqual(resp.json()["error"]["message"], "'search_text' is a required property")
 
     def test_search_sciname_more_complicated(self):
         """Test a query to search sciname with some more keyword options."""
@@ -435,9 +433,7 @@ class TestTaxonomy(unittest.TestCase):
         result = resp["results"][0]
         self.assertEqual(result["total_count"], 3)
         names = {r["scientific_name"] for r in result["results"]}
-        self.assertEqual(
-            names, {"Gammaproteobacteria", "Alphaproteobacteria", "Deltaproteobacteria"}
-        )
+        self.assertEqual(names, {"Gammaproteobacteria", "Alphaproteobacteria", "Deltaproteobacteria"})
 
     def test_search_sciname_offset_max(self):
         """Test a query to search sciname with an invalid offset (greater than max)."""
@@ -476,9 +472,7 @@ class TestTaxonomy(unittest.TestCase):
             ),
         )
         self.assertEqual(resp.status_code, 400)
-        self.assertEqual(
-            resp.json()["error"]["message"], "1001 is greater than the maximum of 1000"
-        )
+        self.assertEqual(resp.json()["error"]["message"], "1001 is greater than the maximum of 1000")
 
     def test_search_sciname_limit_ranks_implicit_defaults(self):
         """Test queries where the results are limited by the rank or strain flag."""
@@ -619,9 +613,7 @@ class TestTaxonomy(unittest.TestCase):
         resp = requests.post(
             _CONF["re_api_url"] + "/api/v1/query_results",
             params={"stored_query": "taxonomy_get_taxon_from_ws_obj"},
-            data=json.dumps(
-                {"ts": _NOW, "obj_ref": "1:1:1", "@taxon_coll": "ncbi_taxon"}
-            ),
+            data=json.dumps({"ts": _NOW, "obj_ref": "1:1:1", "@taxon_coll": "ncbi_taxon"}),
         ).json()
         self.assertEqual(resp["count"], 1)
         assert_subset(
@@ -704,9 +696,7 @@ class TestTaxonomy(unittest.TestCase):
 # -- Test helpers
 
 
-def _run_search_sciname(
-    self, ranks, include_strains, expected_count, expected_sci_names
-):
+def _run_search_sciname(self, ranks, include_strains, expected_count, expected_sci_names):
     """
     Helper to run the taxonomy_search_sci_name query and make some standard
     assertions on the response.

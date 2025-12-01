@@ -166,9 +166,7 @@ def after_request(resp):
     print(" ".join([flask.request.method, flask.request.path, "->", resp.status]))
     # Enable CORS
     resp.headers["Access-Control-Allow-Origin"] = "*"
-    env_allowed_headers = os.environ.get(
-        "HTTP_ACCESS_CONTROL_REQUEST_HEADERS", "Authorization, Content-Type"
-    )
+    env_allowed_headers = os.environ.get("HTTP_ACCESS_CONTROL_REQUEST_HEADERS", "Authorization, Content-Type")
     resp.headers["Access-Control-Allow-Headers"] = env_allowed_headers
     # Set JSON content type and response length
     resp.headers["Content-Type"] = "application/json"

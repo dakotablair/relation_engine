@@ -58,9 +58,7 @@ class Test_DJORNL_Parser(unittest.TestCase):
 
     def test_missing_required_env_var(self):
         """test that the parser exits with code 1 if the RES_ROOT_DATA_PATH env var is not set"""
-        with self.assertRaisesRegex(
-            RuntimeError, "Missing required env var: RES_ROOT_DATA_PATH"
-        ):
+        with self.assertRaisesRegex(RuntimeError, "Missing required env var: RES_ROOT_DATA_PATH"):
             parser = DJORNL_Parser()
             parser.load_edges()
 
@@ -74,9 +72,7 @@ class Test_DJORNL_Parser(unittest.TestCase):
     def test_load_no_manifest(self):
         """test loading when the manifest does not exist"""
         RES_ROOT_DATA_PATH = os.path.join(_TEST_DIR, "djornl", "no_manifest")
-        err_str = "No manifest file found at " + os.path.join(
-            RES_ROOT_DATA_PATH, "manifest.yaml"
-        )
+        err_str = "No manifest file found at " + os.path.join(RES_ROOT_DATA_PATH, "manifest.yaml")
         with self.assertRaisesRegex(RuntimeError, err_str):
             self.init_parser_with_path(RES_ROOT_DATA_PATH)
 
@@ -101,9 +97,7 @@ class Test_DJORNL_Parser(unittest.TestCase):
         """test loading when files cannot be found"""
         RES_ROOT_DATA_PATH = os.path.join(_TEST_DIR, "djornl", "missing_files")
         # not found
-        err_str = (
-            os.path.join(RES_ROOT_DATA_PATH, "edges.tsv") + ": file does not exist"
-        )
+        err_str = os.path.join(RES_ROOT_DATA_PATH, "edges.tsv") + ": file does not exist"
         with self.assertRaisesRegex(RuntimeError, err_str):
             self.init_parser_with_path(RES_ROOT_DATA_PATH)
 
@@ -124,28 +118,20 @@ class Test_DJORNL_Parser(unittest.TestCase):
             # comments only
             "edges": ["merged_edges-AMW-060820_AF.tsv: no header line found"],
             # header only, no content
-            "nodes": [
-                "aranet2-aragwas-MERGED-AMW-v2_091319_nodeTable.csv: no valid data found"
-            ],
+            "nodes": ["aranet2-aragwas-MERGED-AMW-v2_091319_nodeTable.csv: no valid data found"],
         }
         self.test_errors(parser, errs)
 
     def test_load_missing_headers(self):
         """test loading when files lack required headers"""
-        RES_ROOT_DATA_PATH = os.path.join(
-            _TEST_DIR, "djornl", "missing_required_headers"
-        )
+        RES_ROOT_DATA_PATH = os.path.join(_TEST_DIR, "djornl", "missing_required_headers")
         parser = self.init_parser_with_path(RES_ROOT_DATA_PATH)
 
         def invalid_err(file_name, header_list):
-            return f"{file_name}: invalid additional headers: " + ", ".join(
-                sorted(header_list)
-            )
+            return f"{file_name}: invalid additional headers: " + ", ".join(sorted(header_list))
 
         def missing_err(file_name, header_list):
-            return f"{file_name}: missing required headers: " + ", ".join(
-                sorted(header_list)
-            )
+            return f"{file_name}: missing required headers: " + ", ".join(sorted(header_list))
 
         def dupe_err(file_name, header_list):
             return f"{file_name}: duplicate headers: " + ", ".join(sorted(header_list))

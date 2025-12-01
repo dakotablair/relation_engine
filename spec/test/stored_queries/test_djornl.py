@@ -126,9 +126,7 @@ class Test_DJORNL_Stored_Queries(unittest.TestCase):
 
     def test_fetch_all(self):
         """Ensure that data returned by the fetch all query has all the information that we expect"""
-        response = self.test_expected_results(
-            "djornl_fetch_all", self.json_data["queries"]["djornl_fetch_all"][0]
-        )
+        response = self.test_expected_results("djornl_fetch_all", self.json_data["queries"]["djornl_fetch_all"][0])
 
         # ensure that all the cluster data is returned OK
         node_data = response["results"][0]["nodes"]

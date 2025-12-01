@@ -15,26 +15,20 @@ class TestSpecLoader(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.test_dir = os_path.join("/app", "relation_engine_server", "test")
-        cls.test_spec_dir = os_path.join(
-            cls.test_dir, "spec_release", "sample_spec_release", "spec"
-        )
+        cls.test_spec_dir = os_path.join(cls.test_dir, "spec_release", "sample_spec_release", "spec")
 
         cls.config = get_config()
         cls.repo_path = cls.config["spec_paths"]["root"]
         for key in cls.config["spec_paths"].keys():
             if cls.repo_path in cls.config["spec_paths"][key]:
-                cls.config["spec_paths"][key] = cls.config["spec_paths"][key].replace(
-                    cls.repo_path, cls.test_spec_dir
-                )
+                cls.config["spec_paths"][key] = cls.config["spec_paths"][key].replace(cls.repo_path, cls.test_spec_dir)
 
     @classmethod
     def tearDownClass(cls):
         # undo all the config changes
         for key in cls.config["spec_paths"].keys():
             if cls.test_spec_dir in cls.config["spec_paths"][key]:
-                cls.config["spec_paths"][key] = cls.config["spec_paths"][key].replace(
-                    cls.test_spec_dir, cls.repo_path
-                )
+                cls.config["spec_paths"][key] = cls.config["spec_paths"][key].replace(cls.test_spec_dir, cls.repo_path)
 
     def test_get_names(self, schema_type_names=[], expected=[]):
         """test getting the names of all the schemas of a given type"""
@@ -51,17 +45,13 @@ class TestSpecLoader(unittest.TestCase):
         # save the original value
         original_config_dir = self.config["spec_paths"][schema_type_plural]
         # set the config to the test directory
-        self.config["spec_paths"][schema_type_plural] = os_path.join(
-            self.test_dir, "data", schema_type_plural
-        )
+        self.config["spec_paths"][schema_type_plural] = os_path.join(self.test_dir, "data", schema_type_plural)
 
         got_names_method = method()
         got_names_singular = spec_loader.get_names(schema_type_singular)
         got_names_plural = spec_loader.get_names(schema_type_plural)
 
-        self.config["spec_paths"][schema_type_plural] = os_path.join(
-            self.test_dir, "data", "empty"
-        )
+        self.config["spec_paths"][schema_type_plural] = os_path.join(self.test_dir, "data", "empty")
         got_names_method_empty = method()
         got_names_empty = spec_loader.get_names(schema_type_singular)
 
@@ -104,9 +94,7 @@ class TestSpecLoader(unittest.TestCase):
 
         # use get_schema directly to get the file path
         for schema_type in schema_type_names:
-            self.assertEqual(
-                result_path, spec_loader.get_schema(schema_type, test_name, True)
-            )
+            self.assertEqual(result_path, spec_loader.get_schema(schema_type, test_name, True))
 
         # get the file contents
         result_obj = method(test_name)
@@ -118,21 +106,14 @@ class TestSpecLoader(unittest.TestCase):
 
             # logo_url should start with the same base as config['kbase_endpoint']
             endpoint = urlparse(self.config["kbase_endpoint"])
-            self.assertIn(
-                endpoint.scheme + "://" + endpoint.netloc, result_obj["logo_url"]
-            )
+            self.assertIn(endpoint.scheme + "://" + endpoint.netloc, result_obj["logo_url"])
 
             # logo_path is deleted
             self.assertNotIn("logo_path", result_obj.keys())
 
         # a nonexistent file raises the appropriate error
         fake_name = "test/test_node"
-        err_msg = (
-            schema_type_singular.capitalize().replace("_", " ")
-            + " '"
-            + fake_name
-            + "' does not exist."
-        )
+        err_msg = schema_type_singular.capitalize().replace("_", " ") + " '" + fake_name + "' does not exist."
         with self.assertRaisesRegex(SchemaNonexistent, err_msg):
             method(fake_name, path_only=True)
 
@@ -169,9 +150,7 @@ class TestSpecLoader(unittest.TestCase):
 
         for schema in schema_type_list:
             with self.subTest(schema=schema["schema_type_names"][0]):
-                self.test_run_spec_loading_tests(
-                    schema["schema_type_names"], schema["example"]
-                )
+                self.test_run_spec_loading_tests(schema["schema_type_names"], schema["example"])
                 if "names" in schema:
                     self.test_get_names(schema["schema_type_names"], schema["names"])
 
@@ -213,20 +192,14 @@ class TestSpecLoader(unittest.TestCase):
 
         # this query is OK as the file is still in the spec repo
         path_in_spec_repo = "../../../../../**/fetch_test_vertex"
-        result = spec_loader.get_schema(
-            "stored_queries", path_in_spec_repo, path_only=True
-        )
+        result = spec_loader.get_schema("stored_queries", path_in_spec_repo, path_only=True)
         self.assertEqual(
             result,
-            os_path.join(
-                self.test_spec_dir, "stored_queries", "test", "fetch_test_vertex.yaml"
-            ),
+            os_path.join(self.test_spec_dir, "stored_queries", "test", "fetch_test_vertex.yaml"),
         )
 
         # this matches a file in one of the other test data dirs => should throw an error
         path_outside_spec_repo = "../../../../data/collections/test_node"
         err_msg = f"Stored query '{path_outside_spec_repo}' does not exist"
         with self.assertRaisesRegex(SchemaNonexistent, err_msg):
-            spec_loader.get_schema(
-                "stored_queries", path_outside_spec_repo, path_only=True
-            )
+            spec_loader.get_schema("stored_queries", path_outside_spec_repo, path_only=True)

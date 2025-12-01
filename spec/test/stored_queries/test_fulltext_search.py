@@ -23,9 +23,7 @@ _CONF = get_config()
 _NOW = int(time.time() * 1000)
 LIMIT = 20  # default
 
-TEST_DATA_DIR = os.path.normpath(
-    os.path.join(os.path.dirname(os.path.abspath(__file__)), "../data/")
-)
+TEST_DATA_DIR = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../data/"))
 
 ncbi_taxon_fp = os.path.join(TEST_DATA_DIR, "ncbi_taxon.json")
 with open(ncbi_taxon_fp) as fh:
@@ -249,11 +247,7 @@ class TestTaxonomySearchSpeciesStrainStoredQueries(unittest.TestCase):
 
 
 def _switch_taxonomy_search_species_strain_queries(search_text):
-    return (
-        "taxonomy_search_species_strain_no_sort"
-        if len(search_text) <= 3
-        else "taxonomy_search_species_strain"
-    )
+    return "taxonomy_search_species_strain_no_sort" if len(search_text) <= 3 else "taxonomy_search_species_strain"
 
 
 def _taxonomy_search_species_strain_queries(
@@ -369,9 +363,7 @@ def _check_query_results(
         hits = [doc[search_attrkey] for doc in docs]
         if expect_hit:
             self.assertIn(search_text, hits, f"`{search_text}` not in `{hits}`")
-            self.assertFalse(
-                len(hits) == limit and len(set(hits) == 1)
-            )  # check not just overflowing with dups
+            self.assertFalse(len(hits) == limit and len(set(hits) == 1))  # check not just overflowing with dups
         else:
             self.assertNotIn(search_text, hits)
 
@@ -399,9 +391,7 @@ def _check_query_results(
         hits = [doc[search_attrkey] for doc in docs]
         if expect_hit:
             self.assertIn(search_text, hits, f"`{search_text}` not in `{hits}`")
-            self.assertFalse(
-                len(hits) == limit and len(set(hits) == 1)
-            )  # check not just overflowing with dups
+            self.assertFalse(len(hits) == limit and len(set(hits) == 1))  # check not just overflowing with dups
         else:
             self.assertNotIn(search_text, hits)
 

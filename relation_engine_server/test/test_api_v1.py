@@ -178,9 +178,7 @@ class TestApi(unittest.TestCase):
 
             def check_resp_json_contains(self, resp):
                 resp_json = resp.json()
-                self.check_list_contains(
-                    resp_json, ["test_edge", "test_vertex", "ncbi_taxon"]
-                )
+                self.check_list_contains(resp_json, ["test_edge", "test_vertex", "ncbi_taxon"])
 
             self.test_request("/specs/" + variant, resp_test=check_resp_json_contains)
 
@@ -201,9 +199,7 @@ class TestApi(unittest.TestCase):
                 data_sources,
             )
 
-        self.test_request(
-            "/specs/data_sources", resp_test=check_resp_json_spec_endpoint
-        )
+        self.test_request("/specs/data_sources", resp_test=check_resp_json_spec_endpoint)
 
     def test_list_stored_queries(self):
         """Test the listing out of saved AQL stored queries."""
@@ -253,14 +249,9 @@ class TestApi(unittest.TestCase):
                 set(resp_json.keys()),
                 {"name", "category", "title", "home_url", "data_url", "logo_url"},
             )
-            self.assertTrue(
-                "/ui-assets/images/third-party-data-sources/ncbi"
-                in resp_json["logo_url"]
-            )
+            self.assertTrue("/ui-assets/images/third-party-data-sources/ncbi" in resp_json["logo_url"])
 
-        self.test_request(
-            "/specs/data_sources", {"name": name}, resp_test=check_resp_json
-        )
+        self.test_request("/specs/data_sources", {"name": name}, resp_test=check_resp_json)
 
     def test_fetch_stored_query(self):
         """fetch a stored query by name"""
@@ -273,13 +264,9 @@ class TestApi(unittest.TestCase):
             resp_json = resp.json()
             self.assertEqual(type(resp_json["stored_query"]), dict)
             self.assertEqual(resp_json["stored_query"]["name"], name)
-            self.assertEqual(
-                set(resp_json["stored_query"].keys()), {"name", "query", "params"}
-            )
+            self.assertEqual(set(resp_json["stored_query"].keys()), {"name", "query", "params"})
 
-        self.test_request(
-            "/specs/stored_queries", {"name": name}, resp_test=check_resp_json
-        )
+        self.test_request("/specs/stored_queries", {"name": name}, resp_test=check_resp_json)
 
     def test_fetch_invalid_data_source(self):
         """Unknown data source name should yield 404 status."""
@@ -378,10 +365,7 @@ class TestApi(unittest.TestCase):
                 set(resp_json["data_source"].keys()),
                 {"name", "category", "title", "home_url", "data_url", "logo_url"},
             )
-            self.assertTrue(
-                "/ui-assets/images/third-party-data-sources/ncbi"
-                in resp_json["data_source"]["logo_url"]
-            )
+            self.assertTrue("/ui-assets/images/third-party-data-sources/ncbi" in resp_json["data_source"]["logo_url"])
 
         self.test_request("/data_sources/" + name, resp_test=check_resp_json)
 
@@ -393,10 +377,7 @@ class TestApi(unittest.TestCase):
             set(resp_json["data_source"].keys()),
             {"name", "category", "title", "home_url", "data_url", "logo_url"},
         )
-        self.assertTrue(
-            "/ui-assets/images/third-party-data-sources/ncbi"
-            in resp_json["data_source"]["logo_url"]
-        )
+        self.assertTrue("/ui-assets/images/third-party-data-sources/ncbi" in resp_json["data_source"]["logo_url"])
 
     def test_show_data_source_unknown(self):
         """Unknown data source name should yield 404 status."""
@@ -727,9 +708,7 @@ class TestApi(unittest.TestCase):
         self.assertTrue(len(resp_json["results"]), 10)
 
         cursor_id = resp_json["cursor_id"]
-        resp_json = requests.post(
-            API_URL + "/query_results", params={"cursor_id": cursor_id}
-        ).json()
+        resp_json = requests.post(API_URL + "/query_results", params={"cursor_id": cursor_id}).json()
         self.assertEqual(resp_json["count"], 20)
         self.assertEqual(resp_json["stats"]["fullCount"], 20)
         self.assertEqual(resp_json["has_more"], False)
@@ -771,9 +750,7 @@ class TestApi(unittest.TestCase):
     def test_query_missing_bind_var(self):
         """Test a query error with a missing bind variable."""
 
-        arango_msg = (
-            "AQL: bind parameter 'xyz' was not declared in the query (while parsing)"
-        )
+        arango_msg = "AQL: bind parameter 'xyz' was not declared in the query (while parsing)"
         self.test_request(
             "/query_results",
             method="post",
@@ -801,9 +778,7 @@ class TestApi(unittest.TestCase):
         resp_json = requests.post(
             API_URL + "/query_results",
             params={"stored_query": "list_test_vertices"},
-            headers={
-                "Authorization": "valid_token"
-            },  # see ./mock_workspace/endpoints.json
+            headers={"Authorization": "valid_token"},  # see ./mock_workspace/endpoints.json
         ).json()
         self.assertEqual(resp_json["count"], 1)
         self.assertEqual(resp_json["results"][0]["ws_id"], ws_id)
@@ -820,9 +795,7 @@ class TestApi(unittest.TestCase):
         resp_json = requests.post(
             API_URL + "/query_results",
             params={"stored_query": "list_test_vertices"},
-            headers={
-                "Authorization": "valid_token"
-            },  # see ./mock_workspace/endpoints.json
+            headers={"Authorization": "valid_token"},  # see ./mock_workspace/endpoints.json
         ).json()
         self.assertEqual(resp_json["count"], 0)
 
@@ -893,9 +866,7 @@ class TestApi(unittest.TestCase):
         resp_json = requests.post(
             API_URL + "/query_results",
             data=json.dumps({"query": query}),
-            headers={
-                "Authorization": ADMIN_TOKEN
-            },  # see ./mock_workspace/endpoints.json
+            headers={"Authorization": ADMIN_TOKEN},  # see ./mock_workspace/endpoints.json
         ).json()
         self.assertEqual(resp_json["count"], 1)
 

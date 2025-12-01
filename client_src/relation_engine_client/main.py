@@ -11,7 +11,7 @@ _SAVE_ENDPOINT = "/api/v1/documents"
 
 
 class REClient:
-    def __init__(self, api_url: str, token: str = None):
+    def __init__(self, api_url: str, token: str = ""):
         self.api_url = api_url
         self.token = token
         # Type check the constructor parameters
@@ -137,9 +137,7 @@ class REClient:
         headers = {}
         if self.token:
             headers["Authorization"] = self.token
-        resp = requests.request(
-            method=method, url=url, data=data, params=params, headers=headers
-        )
+        resp = requests.request(method=method, url=url, data=data, params=params, headers=headers)
         if resp.status_code >= 500:
             # Server error
             raise REServerError(resp)
@@ -147,9 +145,7 @@ class REClient:
             # Client error
             raise RERequestError(resp)
         elif not resp.ok:
-            raise RuntimeError(
-                f"Unknown RE API error:\nURL: {resp.url}\nMethod: {method}\n{resp.text}"
-            )
+            raise RuntimeError(f"Unknown RE API error:\nURL: {resp.url}\nMethod: {method}\n{resp.text}")
         resp_json = resp.json()
         if raise_not_found and not len(resp_json["results"]):
             # Results were required to be non-empty

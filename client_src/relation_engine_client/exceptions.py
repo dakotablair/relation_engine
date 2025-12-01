@@ -5,11 +5,7 @@ class REServerError(Exception):
         self.resp = resp
 
     def __str__(self):
-        return (
-            f"Relation engine API server error:\n"
-            f"Status: {self.resp.status_code}\n"
-            f"Response: {self.resp.text}"
-        )
+        return f"Relation engine API server error:\n" f"Status: {self.resp.status_code}\n" f"Response: {self.resp.text}"
 
 
 class RERequestError(Exception):

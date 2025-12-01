@@ -55,12 +55,7 @@ def get_schema_validator(schema=None, schema_file=None, validate_at=""):
 
     """
 
-    if (
-        schema == schema_file
-        and schema is None
-        or schema is not None
-        and schema_file is not None
-    ):
+    if schema == schema_file and schema is None or schema is not None and schema_file is not None:
         raise ValueError("Please supply either a schema or a schema file path")
 
     # schema to validate against
@@ -75,9 +70,7 @@ def get_schema_validator(schema=None, schema_file=None, validate_at=""):
     else:
         resolver = ExtendedRefResolver.from_schema(schema)
 
-    return Validator(
-        validation_schema, format_checker=FormatChecker(), resolver=resolver
-    )
+    return Validator(validation_schema, format_checker=FormatChecker(), resolver=resolver)
 
 
 def run_validator(
@@ -127,9 +120,7 @@ def run_validator(
         # this will throw a ValidationError
         validator.validate(data)
 
-    err_msg = "".join(
-        e.message + "\n" for e in sorted(validator.iter_errors(data), key=str)
-    )
+    err_msg = "".join(e.message + "\n" for e in sorted(validator.iter_errors(data), key=str))
 
     raise ValidationError(err_msg)
 

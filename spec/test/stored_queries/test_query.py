@@ -11,9 +11,7 @@ import unittest
 # to avoid non-Docker-container imports or otherwise
 # specific/costly operations in script
 if not os.environ.get("DO_QUERY_TESTING"):
-    raise unittest.SkipTest(
-        "Env var DO_QUERY_TESTING not set. Skipping query testing module"
-    )
+    raise unittest.SkipTest("Env var DO_QUERY_TESTING not set. Skipping query testing module")
 
 import traceback as tb  # noqa E402
 import sys  # noqa E402
@@ -45,15 +43,11 @@ TEST_DATA_DIR = os.path.join(CURR_DIR, "../data")
 TMP_OUT_DIR = os.path.join(ROOT_DIR, "tmp")
 SCINAMES_LATEST_FP = os.path.join(TMP_OUT_DIR, "ncbi_scinames_latest.json")
 SAMPLINGS_FP = os.path.join(TMP_OUT_DIR, "samplings.json")
-STORED_QUERY_FP = os.path.join(
-    ROOT_DIR, "spec/stored_queries/taxonomy/taxonomy_search_species_strain.yaml"
-)
+STORED_QUERY_FP = os.path.join(ROOT_DIR, "spec/stored_queries/taxonomy/taxonomy_search_species_strain.yaml")
 STORED_QUERY_NO_SORT_FP = os.path.join(
     ROOT_DIR, "spec/stored_queries/taxonomy/taxonomy_search_species_strain_no_sort.yaml"
 )
-STORED_QUERY_OLD_FP = os.path.join(
-    ROOT_DIR, "spec/stored_queries/taxonomy/taxonomy_search_species.yaml"
-)
+STORED_QUERY_OLD_FP = os.path.join(ROOT_DIR, "spec/stored_queries/taxonomy/taxonomy_search_species.yaml")
 
 if not os.path.exists(TMP_OUT_DIR):
     os.mkdir(TMP_OUT_DIR)
@@ -130,9 +124,7 @@ def is_simple(search_text):
     Somewhat arbitrary determination of whether a fulltext's search text is "simple"
     relative to its search time
     """
-    return len(search_text.split()) == 2 and all(
-        [tok.isalnum() and len(tok) >= 3 for tok in search_text.split()]
-    )
+    return len(search_text.split()) == 2 and all([tok.isalnum() and len(tok) >= 3 for tok in search_text.split()])
 
 
 def jprint(jo, dry=False):
@@ -216,19 +208,11 @@ def get_search_text_samplings(
             raise RuntimeError(f"Unknown sampling type {styp}")
         print(f"Sampling {styp} scinames ...")
 
-        sampling = [
-            sciname
-            for sciname in SCINAMES_LATEST
-            if is_simple(sciname) == (styp == "simple")
-        ]
+        sampling = [sciname for sciname in SCINAMES_LATEST if is_simple(sciname) == (styp == "simple")]
         random.shuffle(sampling)
-        sampling = sampling[
-            :cap_scinames
-        ]  # cap this first to avoid generating overabundant prefixes
+        sampling = sampling[:cap_scinames]  # cap this first to avoid generating overabundant prefixes
 
-        sampling_prefixes = list(
-            set([sciname[:i] for sciname in sampling for i in range(1, len(sciname))])
-        )
+        sampling_prefixes = list(set([sciname[:i] for sciname in sampling for i in range(1, len(sciname))]))
         random.shuffle(sampling_prefixes)
         sampling_prefixes = sampling_prefixes[:cap_scinames_prefixes]
 
@@ -342,9 +326,7 @@ def do_query_testing(
             random.shuffle(samplings[styp])
 
     # Get some nice stats to print out
-    samplings_metadata = [
-        {"styp": styp, "num": len(sampling)} for styp, sampling in samplings.items()
-    ]
+    samplings_metadata = [{"styp": styp, "num": len(sampling)} for styp, sampling in samplings.items()]
     total_num_queries = sum([len(sampling) for sampling in samplings.values()])
 
     # Print some preliminary info
@@ -422,10 +404,7 @@ def do_query_testing(
                     # Raise to get traceback in stdout
                     try:
                         assert search_text in hits  # nosec B101
-                        assert not (  # nosec B101
-                            len(hits) == LIMIT
-                            and all([hit == search_text for hit in hits])
-                        )
+                        assert not (len(hits) == LIMIT and all([hit == search_text for hit in hits]))  # nosec B101
                     except AssertionError:
                         num_failed += 1
                         handle_err(
@@ -500,9 +479,7 @@ def test_samplings():
 )
 def test_compare_queries():
     do_query_testing(
-        samplings=get_search_text_samplings(
-            resample=True, cap_scinames=500, cap_scinames_prefixes=500
-        ),
+        samplings=get_search_text_samplings(resample=True, cap_scinames=500, cap_scinames_prefixes=500),
         do_query_func=do_taxonomy_search_species_strain_query,
         permute=False,
     )

@@ -59,9 +59,7 @@ class Test_Manifest_Schema(unittest.TestCase):
             print("looking at " + data_file)
 
             with self.assertRaisesRegex(ValidationError, entry["msg"]):
-                run_validator(
-                    schema_file=schema_file, data_file=data_file, nicer_errors=True
-                )
+                run_validator(schema_file=schema_file, data_file=data_file, nicer_errors=True)
 
     def test_load_valid_manifests(self):
 
@@ -72,8 +70,4 @@ class Test_Manifest_Schema(unittest.TestCase):
             data_file = os_path.join(valid_dir, file + ".yaml")
             print("looking at " + data_file)
 
-            self.assertTrue(
-                run_validator(
-                    schema_file=schema_file, data_file=data_file, nicer_errors=True
-                )
-            )
+            self.assertTrue(run_validator(schema_file=schema_file, data_file=data_file, nicer_errors=True))

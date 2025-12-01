@@ -85,9 +85,7 @@ class TestEnsureSpecs(unittest.TestCase):
         "relation_engine_server.utils.ensure_specs.ensure_indexes",
         ensure_borked_indexes,
     )
-    @mock.patch(
-        "relation_engine_server.utils.ensure_specs.ensure_views", ensure_borked_views
-    )
+    @mock.patch("relation_engine_server.utils.ensure_specs.ensure_views", ensure_borked_views)
     @mock.patch(
         "relation_engine_server.utils.ensure_specs.ensure_analyzers",
         ensure_borked_analyzers,
@@ -108,13 +106,9 @@ class TestEnsureSpecs(unittest.TestCase):
             failed_names,
         )
 
-    @mock.patch(
-        "relation_engine_server.utils.arango_client.get_all_indexes", lambda: {}
-    )
+    @mock.patch("relation_engine_server.utils.arango_client.get_all_indexes", lambda: {})
     @mock.patch("relation_engine_server.utils.arango_client.get_all_views", lambda: [])
-    @mock.patch(
-        "relation_engine_server.utils.arango_client.get_all_analyzers", lambda: []
-    )
+    @mock.patch("relation_engine_server.utils.arango_client.get_all_analyzers", lambda: [])
     def test_ensure_all__fail__mock_arango_client_get_all_things(self):
         """Mock more upstream in server spec fetches"""
         failed_names = ensure_all()
@@ -190,9 +184,7 @@ class TestEnsureSpecs(unittest.TestCase):
         Test the recursive subset functions using Reactions.json view spec
         """
         # Local spec
-        local = [view for view in get_local_views()[1] if view["name"] == "Reactions"][
-            0
-        ]
+        local = [view for view in get_local_views()[1] if view["name"] == "Reactions"][0]
         # Server spec
         # From Aardvark, but with "name" key/field added
         # as seems to happen with GET
@@ -342,9 +334,7 @@ class TestEnsureSpecs(unittest.TestCase):
             {"name": "thing1", "type": "type1"},
         ]
 
-        self.assertEqual(
-            get_names(views_analyzers, "views"), ["thing0/type0", "thing1/type1"]
-        )
+        self.assertEqual(get_names(views_analyzers, "views"), ["thing0/type0", "thing1/type1"])
 
     def test_get_coll_names(self):
         """Test getting names of dict of list of index properties"""

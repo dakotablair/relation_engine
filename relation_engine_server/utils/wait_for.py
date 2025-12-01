@@ -50,9 +50,7 @@ def wait_for_service(service_list: List[str]) -> None:
             except Exception as err:
                 print(f"Still waiting for {name} to start...")
                 if int(time.time()) > timeout:
-                    raise RuntimeError(
-                        f"Timed out waiting for {name} to start with error: {err}"
-                    )
+                    raise RuntimeError(f"Timed out waiting for {name} to start with error: {err}")
                 still_pending.add(name)
                 time.sleep(3)
         services_pending = still_pending

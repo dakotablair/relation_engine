@@ -32,9 +32,7 @@ def require_auth_token(roles=[]):
         raise UnauthorizedAccess(config["auth_url"], auth_resp.text)
     auth_json = auth_resp.json()
     if len(roles):
-        check_roles(
-            required=roles, given=auth_json["customroles"], auth_url=config["auth_url"]
-        )
+        check_roles(required=roles, given=auth_json["customroles"], auth_url=config["auth_url"])
 
 
 def check_roles(required, given, auth_url):

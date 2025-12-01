@@ -98,9 +98,7 @@ def get_schema(schema_type, name, path_only=False):
 
         if schema_search_type == "data_sources" and "logo_path" in contents:
             # Append the logo root url to be the ui-assets server url with the correct environment
-            base_logo_url = re.sub(
-                r"\/services\/?", "/ui-assets", _CONF["kbase_endpoint"]
-            )
+            base_logo_url = re.sub(r"\/services\/?", "/ui-assets", _CONF["kbase_endpoint"])
             contents["logo_url"] = base_logo_url + contents["logo_path"]
             del contents["logo_path"]
 

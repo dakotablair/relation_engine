@@ -91,9 +91,7 @@ def validate_all(schema_type, directory=None):
 
     if err_files:
         err_file_str = "\n".join([i[0] for i in err_files])
-        raise ValidationError(
-            f"{directory} failed validation\n" f"files with errors:\n" f"{err_file_str}"
-        )
+        raise ValidationError(f"{directory} failed validation\n" f"files with errors:\n" f"{err_file_str}")
 
     # all's well
     print("...all valid.")
@@ -122,9 +120,7 @@ def validate_all_by_type(validation_base_dir=None):
             if validation_base_dir is None:
                 validate_all(schema_type)
             else:
-                directory = os.path.join(
-                    validation_base_dir, _VALID_SCHEMA_TYPES[schema_type]["plural"]
-                )
+                directory = os.path.join(validation_base_dir, _VALID_SCHEMA_TYPES[schema_type]["plural"])
                 validate_all(schema_type, directory)
         except Exception as err:
             n_errors.append(err)
@@ -175,22 +171,13 @@ def validate_collection(path):
     has_delta_edge_fields = "from" in required and "to" in required
 
     if data["type"] == "edge" and data.get("delta") and not has_delta_edge_fields:
-        raise ValidationError(
-            'Time-travel edge schemas must require "from" and "to" attributes in '
-            + path
-        )
+        raise ValidationError('Time-travel edge schemas must require "from" and "to" attributes in ' + path)
     elif data["type"] == "edge" and not data.get("delta") and not has_edge_fields:
-        raise ValidationError(
-            'Edge schemas must require "_from" and "_to" attributes in ' + path
-        )
+        raise ValidationError('Edge schemas must require "_from" and "_to" attributes in ' + path)
     elif data["type"] == "vertex" and data.get("delta") and "id" not in required:
-        raise ValidationError(
-            'Time-travel vertex schemas must require the "id" attribute in ' + path
-        )
+        raise ValidationError('Time-travel vertex schemas must require the "id" attribute in ' + path)
     elif data["type"] == "vertex" and not data.get("delta") and "_key" not in required:
-        raise ValidationError(
-            'Vertex schemas must require the "_key" attribute in ' + path
-        )
+        raise ValidationError('Vertex schemas must require the "_key" attribute in ' + path)
 
     print(f"✓ {path} is valid.")
     return data

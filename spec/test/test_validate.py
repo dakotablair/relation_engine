@@ -94,9 +94,7 @@ class TestValidate(unittest.TestCase):
             self.assertEqual(data["delta"], False)
 
             # delta is true:
-            data = validate_collection(
-                os_path.join(base_dir, "test_delta_" + type + ".yaml")
-            )
+            data = validate_collection(os_path.join(base_dir, "test_delta_" + type + ".yaml"))
             self.assertEqual(data["delta"], True)
 
     def test_validate_data_source(self):
@@ -162,9 +160,7 @@ class TestValidate(unittest.TestCase):
             "type": "arangosearch",
         }
 
-        self.assertEqual(
-            validate_schema(os_path.join(base_dir, "minimal.json"), "view"), output
-        )
+        self.assertEqual(validate_schema(os_path.join(base_dir, "minimal.json"), "view"), output)
 
         self.assertEqual(validate_view(os_path.join(base_dir, "minimal.json")), output)
 
@@ -175,15 +171,11 @@ class TestValidate(unittest.TestCase):
     def test_validate_all(self):
         """test all the files in a directory"""
 
-        with self.assertRaisesRegex(
-            ValueError, "No validation schema found for 'muffins'"
-        ):
+        with self.assertRaisesRegex(ValueError, "No validation schema found for 'muffins'"):
             validate_all("muffins")
 
         def validate_all_duplicate_names(self):
-            with self.assertRaisesRegex(
-                ValidationError, "duplicate_names failed validation"
-            ):
+            with self.assertRaisesRegex(ValidationError, "duplicate_names failed validation"):
                 validate_all("collection", os_path.join(_TEST_DIR, "duplicate_names"))
 
         stdout = capture_stdout(validate_all_duplicate_names, self)

@@ -19,12 +19,8 @@ class SILVATreeJSONSchemaTest(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.validator_node = get_schema_validator(
-            schema_file=node_yaml_flpth, validate_at="/schema"
-        )
-        cls.validator_edge = get_schema_validator(
-            schema_file=edge_yaml_flpth, validate_at="/schema"
-        )
+        cls.validator_node = get_schema_validator(schema_file=node_yaml_flpth, validate_at="/schema")
+        cls.validator_edge = get_schema_validator(schema_file=edge_yaml_flpth, validate_at="/schema")
 
         cls.nodes_valid = [
             {
@@ -281,18 +277,12 @@ class SILVATreeJSONSchemaTest(unittest.TestCase):
 
         for inst, err_expected in insts_invalid_errors:
             with self.subTest(inst=inst):
-                with self.assertRaisesRegex(
-                    ValidationError, "^" + re.escape(err_expected) + "\n"
-                ):
+                with self.assertRaisesRegex(ValidationError, "^" + re.escape(err_expected) + "\n"):
                     validator.validate(inst)
 
     def test(self):
-        self._test_type(
-            self.validator_node, self.nodes_valid, self.nodes_invalid_errors
-        )
-        self._test_type(
-            self.validator_edge, self.edges_valid, self.edges_invalid_errors
-        )
+        self._test_type(self.validator_node, self.nodes_valid, self.nodes_invalid_errors)
+        self._test_type(self.validator_edge, self.edges_valid, self.edges_invalid_errors)
 
 
 if __name__ == "__main__":

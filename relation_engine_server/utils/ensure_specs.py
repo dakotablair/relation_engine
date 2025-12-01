@@ -41,9 +41,7 @@ def get_local_views():
 
 def get_local_analyzers():
     analyzer_spec_paths = get_schema_type_paths("analyzer")
-    analyzer_specs = [
-        load_json_yaml(analyzer_spec_path) for analyzer_spec_path in analyzer_spec_paths
-    ]
+    analyzer_specs = [load_json_yaml(analyzer_spec_path) for analyzer_spec_path in analyzer_spec_paths]
     return analyzer_spec_paths, analyzer_specs
 
 
@@ -69,9 +67,7 @@ def ensure_indexes():
     coll_spec_paths, coll_name_2_indexes_local = get_local_coll_indexes()
 
     failed_specs = {}
-    for coll_spec_path, (coll_name, indexes_local) in zip(
-        coll_spec_paths, coll_name_2_indexes_local.items()
-    ):
+    for coll_spec_path, (coll_name, indexes_local) in zip(coll_spec_paths, coll_name_2_indexes_local.items()):
         print(f"Ensuring indexes for {coll_spec_path}")
         if coll_name not in coll_name_2_indexes_server:
             failed_specs[coll_name] = indexes_local
@@ -83,9 +79,7 @@ def ensure_indexes():
             if not match(index_local, indexes_server):
                 failed_specs[coll_name] = index_local
 
-    failed_specs = {
-        k: v for k, v in failed_specs.items() if v
-    }  # filter out 0-failure colls
+    failed_specs = {k: v for k, v in failed_specs.items() if v}  # filter out 0-failure colls
     if failed_specs:
         print_failed_specs("indexes", failed_specs)
     else:
@@ -238,12 +232,7 @@ def is_obj_subset_rec(
     If comparing lists, shallowly compare. For now, YAGN more
     """
     if isinstance(left, dict) and isinstance(right, dict):
-        return all(
-            [
-                k in right.keys() and is_obj_subset_rec(left[k], right[k])
-                for k in left.keys()
-            ]
-        )  # ignore: typing
+        return all([k in right.keys() and is_obj_subset_rec(left[k], right[k]) for k in left.keys()])  # ignore: typing
     elif isinstance(left, list) and isinstance(right, list):
         return all([le in right for le in left])
     else:

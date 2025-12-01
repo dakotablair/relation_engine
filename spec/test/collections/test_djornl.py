@@ -23,18 +23,14 @@ class Test_DJORNL_Collections(unittest.TestCase):
         cls.repo_path = cls.config["spec_paths"]["root"]
         for key in cls.config["spec_paths"].keys():
             if cls.repo_path in cls.config["spec_paths"][key]:
-                cls.config["spec_paths"][key] = cls.config["spec_paths"][key].replace(
-                    cls.repo_path, _BASE_DIR
-                )
+                cls.config["spec_paths"][key] = cls.config["spec_paths"][key].replace(cls.repo_path, _BASE_DIR)
 
     @classmethod
     def tearDownClass(cls):
         # undo all the config changes
         for key in cls.config["spec_paths"].keys():
             if _BASE_DIR in cls.config["spec_paths"][key]:
-                cls.config["spec_paths"][key] = cls.config["spec_paths"][key].replace(
-                    _BASE_DIR, cls.repo_path
-                )
+                cls.config["spec_paths"][key] = cls.config["spec_paths"][key].replace(_BASE_DIR, cls.repo_path)
 
     def test_node(self, query_name=None, test_data=None):
         """ensure node data validates correctly"""

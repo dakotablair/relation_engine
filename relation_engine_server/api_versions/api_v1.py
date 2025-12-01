@@ -45,9 +45,7 @@ def show_stored_queries():
     """Show the current stored query names loaded from the spec."""
     name = flask.request.args.get("name")
     if name:
-        return flask.jsonify(
-            {"stored_query": spec_loader.get_schema("stored_query", name)}
-        )
+        return flask.jsonify({"stored_query": spec_loader.get_schema("stored_query", name)})
     return flask.jsonify(spec_loader.get_names("stored_query"))
 
 
@@ -100,21 +98,15 @@ def run_query():
         # Run a query from a query name
         # Note: we are maintaining backwards compatibility here with the "view" arg.
         # "stored_query" is the more accurate name
-        query_name = flask.request.args.get("stored_query") or flask.request.args.get(
-            "view"
-        )
+        query_name = flask.request.args.get("stored_query") or flask.request.args.get("view")
         stored_query = spec_loader.get_stored_query(query_name)
 
         if "params" in stored_query:
             # Validate the user params for the query
             stored_query_path = spec_loader.get_stored_query(query_name, path_only=True)
-            run_validator(
-                schema_file=stored_query_path, data=json_body, validate_at="/params"
-            )
+            run_validator(schema_file=stored_query_path, data=json_body, validate_at="/params")
 
-        stored_query_source = _preprocess_stored_query(
-            stored_query["query"], stored_query
-        )
+        stored_query_source = _preprocess_stored_query(stored_query["query"], stored_query)
         if "ws_ids" in stored_query_source:
             # Fetch any authorized workspace IDs using a KBase auth token, if present
             auth_token = auth.get_auth_header()
