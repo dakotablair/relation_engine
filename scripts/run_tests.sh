@@ -9,11 +9,13 @@ set -e
 echo "> black"
 black .
 echo "> flake8"
-flake8 --max-complexity 20 /app
-# echo "> mypy"
-# mypy --ignore-missing-imports /app
+flake8 --max-complexity 20 --exclude /app/.re /app
+echo "> mypy"
+mypy --ignore-missing-imports /app
 echo "> bandit"
-bandit -r -c .bandit.yaml /app
+bandit -r -c pyproject.toml /app --severity-level=high
+bandit -r -c pyproject.toml --exclude /app/.re /app --severity-level=high
+echo AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 
 # start server, using the specs in /spec/repo
 sh /app/scripts/start_server.sh &

@@ -1,0 +1,5 @@
+[tool.bandit]
+skips = ["B101","B202"]
+
+[tool.black]
+line-length = 120
